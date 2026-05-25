@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Monumentos del Campo de Gibraltar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --amarillo: #F5C842;
+      --coral: #E8604A;
+      --verde: #1DB88A;
+      --azul: #1A7BB8;
+      --morado: #7C4DBC;
+      --naranja: #E8813A;
+      --rosa: #D94F8A;
+      --azul-oscuro: #08253C;
+      --blanco: #ffffff;
+      --crema: #F8F5EE;
+      --gris-claro: #F2F2F0;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Outfit', sans-serif; background:var(--crema); color:#1a1a1a; }
+
+    /* NAV */
+    nav {
+      background:var(--azul-oscuro);
+      padding:0 2rem;
+      position:sticky; top:0; z-index:300;
+      display:flex; align-items:center; justify-content:space-between;
+      box-shadow:0 2px 20px rgba(0,0,0,0.4);
+      flex-wrap:wrap; gap:0.3rem;
+    }
+    .nav-logo {
+      font-family:'Playfair Display', serif;
+      color:var(--amarillo);
+      font-size:1.15rem; font-weight:700;
+      padding:1rem 0; cursor:pointer;
+      letter-spacing:0.02em;
+    }
+    .nav-links { display:flex; gap:0.15rem; flex-wrap:wrap; }
+    .nav-links button {
+      background:none; border:none; cursor:pointer; color:#aaa;
+      font-size:0.88rem; font-family:'Outfit', sans-serif; font-weight:700;
+      padding:0.5rem 1rem; border-radius:6px; transition:background 0.2s, color 0.2s;
+      letter-spacing:0.03em;
+    }
+    .nav-links button:hover { background:rgba(255,255,255,0.1); color:white; }
+    .nav-links button.active-inicio   { background:rgba(245,200,66,0.2); color:var(--amarillo); }
+    .nav-links button.active-algeciras{ background:rgba(29,184,138,0.2); color:var(--verde); }
+    .nav-links button.active-tarifa   { background:rgba(232,129,58,0.2); color:var(--naranja); }
+    .nav-links button.active-lalinea  { background:rgba(124,77,188,0.2); color:var(--morado); }
+    .nav-links button.active-comarca  { background:rgba(26,123,184,0.2); color:var(--azul); }
+    .nav-links button.active-autor    { background:rgba(217,79,138,0.2); color:var(--rosa); }
+
+    .page { display:none; }
+    .page.active { display:block; }
+
+    /* HERO */
+    .hero {
+      position:relative; height:90vh; min-height:500px;
+      display:flex; align-items:center; justify-content:center;
+      text-align:center; overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0;
+      background-size:cover; background-position:center;
+      transform:scale(1.05);
+      transition:transform 8s ease;
+    }
+    .hero-bg.loaded { transform:scale(1); }
+    .hero-overlay { position:absolute; inset:0; background:linear-gradient(160deg, rgba(8,37,60,0.8) 0%, rgba(8,37,60,0.5) 100%); }
+    .hero-wave { position:absolute; bottom:-1px; left:0; right:0; height:80px; }
+    .hero-content { position:relative; z-index:2; max-width:760px; padding:2rem; }
+    .hero-badge {
+      display:inline-block;
+      border:1.5px solid rgba(245,200,66,0.6);
+      color:var(--amarillo); font-size:0.75rem; font-weight:800;
+      letter-spacing:0.15em; text-transform:uppercase;
+      padding:0.4rem 1.4rem; border-radius:3px; margin-bottom:1.5rem;
+    }
+    .hero h1 {
+      font-family:'Playfair Display', serif;
+      font-size:clamp(2.4rem, 7vw, 5rem);
+      color:white; line-height:1.1; margin-bottom:1rem; font-weight:900;
+    }
+    .hero h1 span { color:var(--amarillo); display:block; }
+    .hero p { font-size:1.1rem; color:rgba(255,255,255,0.82); line-height:1.75; margin-bottom:2rem; font-weight:600; }
+    .hero-btn {
+      display:inline-block; background:var(--amarillo); color:var(--azul-oscuro);
+      font-family:'Outfit', sans-serif; font-weight:800;
+      padding:1rem 2.8rem; border-radius:4px;
+      font-size:1rem; cursor:pointer; border:none;
+      letter-spacing:0.05em; text-transform:uppercase;
+      transition:transform 0.2s, box-shadow 0.2s;
+      box-shadow:0 6px 24px rgba(245,200,66,0.4);
+    }
+    .hero-btn:hover { transform:translateY(-3px); box-shadow:0 12px 32px rgba(245,200,66,0.5); }
+
+    /* SECTIONS */
+    .sec { padding:4.5rem 1.5rem; }
+    .sec-inner { max-width:1000px; margin:0 auto; }
+    .sec-label {
+      font-size:0.72rem; font-weight:800; letter-spacing:0.18em;
+      text-transform:uppercase; margin-bottom:0.5rem;
+    }
+    .sec-title { font-family:'Playfair Display', serif; font-size:2.2rem; margin-bottom:0.5rem; font-weight:700; line-height:1.2; }
+    .sec-line { width:48px; height:4px; border-radius:2px; margin-bottom:2rem; }
+    .sec.bg-blanco { background:white; }
+    .sec.bg-gris { background:var(--gris-claro); }
+
+    .theme-inicio .sec-label { color:var(--azul); }
+    .theme-inicio .sec-title { color:var(--azul-oscuro); }
+    .theme-inicio .sec-line { background:var(--amarillo); }
+    .theme-algeciras .sec-label { color:var(--verde); }
+    .theme-algeciras .sec-title { color:#0f6b50; }
+    .theme-algeciras .sec-line { background:var(--verde); }
+    .theme-tarifa .sec-label { color:var(--naranja); }
+    .theme-tarifa .sec-title { color:#8a4200; }
+    .theme-tarifa .sec-line { background:var(--naranja); }
+    .theme-lalinea .sec-label { color:var(--morado); }
+    .theme-lalinea .sec-title { color:#451d7a; }
+    .theme-lalinea .sec-line { background:var(--morado); }
+    .theme-comarca .sec-label { color:var(--azul); }
+    .theme-comarca .sec-title { color:var(--azul-oscuro); }
+    .theme-comarca .sec-line { background:var(--azul); }
+    .theme-autor .sec-label { color:var(--rosa); }
+    .theme-autor .sec-title { color:#8a1050; }
+    .theme-autor .sec-line { background:var(--rosa); }
+
+    /* INFO CARDS */
+    .info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; margin-bottom:2.5rem; }
+    .info-card {
+      background:white; border-radius:12px; padding:1.6rem;
+      box-shadow:0 2px 16px rgba(0,0,0,0.07);
+      border-left:4px solid var(--amarillo);
+      transition:transform 0.2s, box-shadow 0.2s;
+    }
+    .info-card:hover { transform:translateY(-4px); box-shadow:0 8px 28px rgba(0,0,0,0.12); }
+    .info-card h3 { font-family:'Outfit', sans-serif; font-size:0.8rem; font-weight:800; letter-spacing:0.12em; text-transform:uppercase; color:var(--azul); margin-bottom:0.7rem; }
+    .info-card p { font-size:0.96rem; line-height:1.75; color:#444; font-weight:500; }
+
+    /* MAP */
+    .map-wrap { border-radius:12px; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,0.12); margin-bottom:2.5rem; }
+    .map-wrap iframe { width:100%; height:380px; border:none; display:block; }
+
+    /* PILLS */
+    .pills { display:flex; flex-wrap:wrap; gap:0.7rem; }
+    .pill {
+      background:var(--azul-oscuro); color:white;
+      padding:0.55rem 1.2rem; border-radius:4px;
+      font-size:0.88rem; font-weight:700; letter-spacing:0.04em;
+    }
+
+    /* CITIES SECTION */
+    .cities-sec { background:var(--azul-oscuro); }
+    .cities-sec .sec-label { color:var(--amarillo); }
+    .cities-sec .sec-title { color:white; }
+    .cities-sec .sec-line { background:var(--amarillo); }
+    .cities-sec .sec-intro { color:rgba(255,255,255,0.65); font-size:0.97rem; margin-bottom:2.2rem; line-height:1.8; font-weight:600; }
+    .cities-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+    .city-btn {
+      border:none; border-radius:12px; overflow:hidden;
+      cursor:pointer; transition:transform 0.25s, box-shadow 0.25s;
+      text-align:left; font-family:'Outfit', sans-serif;
+      background:rgba(255,255,255,0.06);
+      outline:1px solid rgba(255,255,255,0.1);
+    }
+    .city-btn:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.4); }
+    .city-photo { position:relative; width:100%; height:210px; overflow:hidden; background:#132233; }
+    .city-photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform 0.4s; }
+    .city-btn:hover .city-photo img { transform:scale(1.08); }
+    .city-photo-caption {
+      position:absolute; bottom:0; left:0; right:0; padding:0.5rem 0.9rem;
+      background:linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+      font-size:0.68rem; color:rgba(255,255,255,0.8); font-weight:800;
+      letter-spacing:0.1em; text-transform:uppercase;
+    }
+    .city-btn-body { padding:1.3rem 1.4rem 1.5rem; }
+    .city-tag { display:inline-block; font-size:0.68rem; padding:0.22rem 0.75rem; border-radius:3px; margin-bottom:0.7rem; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; }
+    .city-btn:nth-child(1) .city-tag { background:rgba(29,184,138,0.2); color:var(--verde); }
+    .city-btn:nth-child(2) .city-tag { background:rgba(232,129,58,0.2); color:var(--naranja); }
+    .city-btn:nth-child(3) .city-tag { background:rgba(124,77,188,0.2); color:#b899ff; }
+    .city-btn:nth-child(4) .city-tag { background:rgba(26,123,184,0.2); color:var(--azul); }
+    .city-btn-body h3 { font-family:'Playfair Display', serif; font-size:1.45rem; color:white; margin-bottom:0.3rem; font-weight:700; }
+    .city-btn-body p { font-size:0.88rem; color:rgba(255,255,255,0.55); font-weight:600; line-height:1.6; }
+
+    /* CIUDAD HERO */
+    .city-hero { position:relative; height:58vh; min-height:360px; display:flex; align-items:flex-end; overflow:hidden; }
+    .city-hero-bg { position:absolute; inset:0; background-size:cover; background-position:center; }
+    .city-hero-overlay { position:absolute; inset:0; }
+    .city-hero-content { position:relative; z-index:2; padding:2.5rem 3rem; max-width:900px; }
+    .back-btn {
+      background:none; border:none; color:rgba(255,255,255,0.6);
+      cursor:pointer; font-size:0.85rem; font-family:'Outfit', sans-serif;
+      font-weight:700; margin-bottom:1rem; display:block; padding:0;
+      transition:color 0.2s; letter-spacing:0.05em;
+    }
+    .back-btn:hover { color:var(--amarillo); }
+    .theme-algeciras .back-btn:hover { color:var(--verde); }
+    .theme-tarifa .back-btn:hover { color:var(--naranja); }
+    .theme-lalinea .back-btn:hover { color:#b899ff; }
+    .theme-comarca .back-btn:hover { color:var(--azul); }
+    .city-hero-content h1 { font-family:'Playfair Display', serif; font-size:clamp(2rem, 5vw, 4rem); color:white; font-weight:900; }
+    .city-hero-content .sub { color:rgba(255,255,255,0.65); font-size:1rem; margin-top:0.5rem; font-weight:600; }
+    .city-badges { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.2rem; }
+    .city-badge { font-size:0.75rem; padding:0.3rem 1rem; border-radius:3px; font-weight:700; border:1.5px solid; letter-spacing:0.04em; }
+    .theme-algeciras .city-badge { background:rgba(29,184,138,0.12); border-color:var(--verde); color:var(--verde); }
+    .theme-tarifa .city-badge { background:rgba(232,129,58,0.12); border-color:var(--naranja); color:var(--naranja); }
+    .theme-lalinea .city-badge { background:rgba(124,77,188,0.12); border-color:#b899ff; color:#b899ff; }
+    .theme-comarca .city-badge { background:rgba(26,123,184,0.12); border-color:var(--azul); color:var(--azul); }
+
+    /* INFO BASICA CON FOTO */
+    .basic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1rem; }
+    .basic-item {
+      background:white; border-radius:10px; overflow:hidden;
+      box-shadow:0 2px 14px rgba(0,0,0,0.07); transition:transform 0.2s;
+    }
+    .basic-item:hover { transform:scale(1.03); }
+    .basic-item .bi-foto { width:100%; height:120px; object-fit:cover; display:block; }
+    .basic-item .bi-body { padding:0.8rem 1rem 1rem; text-align:center; }
+    .basic-item .lbl { font-size:0.68rem; text-transform:uppercase; letter-spacing:0.1em; color:#999; margin-bottom:0.25rem; font-weight:800; }
+    .basic-item .val { font-family:'Playfair Display', serif; font-size:0.95rem; color:var(--azul-oscuro); font-weight:700; }
+
+    /* HISTORIA */
+    .historia-txt { font-size:0.98rem; line-height:1.9; font-weight:500; color:#333; }
+    .historia-txt p { margin-bottom:1rem; }
+    .historia-txt strong { color:var(--azul-oscuro); font-weight:800; }
+    .theme-algeciras .historia-txt strong { color:#0f6b50; }
+    .theme-tarifa .historia-txt strong { color:#8a4200; }
+    .theme-lalinea .historia-txt strong { color:#451d7a; }
+    .theme-comarca .historia-txt strong { color:var(--azul-oscuro); }
+
+    /* MONUMENTO CARDS */
+    .mon-card {
+      background:white; border-radius:14px; overflow:hidden;
+      box-shadow:0 4px 24px rgba(0,0,0,0.08); margin-bottom:2.5rem;
+    }
+    .mon-card img { width:100%; height:300px; object-fit:cover; display:block; }
+    .mon-card-body { padding:2rem; }
+    .mon-num { font-size:0.7rem; font-weight:800; letter-spacing:0.18em; text-transform:uppercase; margin-bottom:0.5rem; }
+    .theme-algeciras .mon-num { color:var(--verde); }
+    .theme-tarifa .mon-num { color:var(--naranja); }
+    .theme-lalinea .mon-num { color:var(--morado); }
+    .theme-comarca .mon-num { color:var(--azul); }
+    .mon-card-body h3 { font-family:'Playfair Display', serif; font-size:1.65rem; margin-bottom:1rem; font-weight:700; }
+    .theme-algeciras .mon-card-body h3 { color:#0f6b50; }
+    .theme-tarifa .mon-card-body h3 { color:#8a4200; }
+    .theme-lalinea .mon-card-body h3 { color:#451d7a; }
+    .theme-comarca .mon-card-body h3 { color:var(--azul-oscuro); }
+    .mon-card-body p { font-size:0.97rem; line-height:1.85; margin-bottom:0.8rem; font-weight:500; color:#333; }
+    .mon-card-body .acento { width:36px; height:4px; border-radius:2px; margin-bottom:1.2rem; }
+    .theme-algeciras .acento { background:var(--verde); }
+    .theme-tarifa .acento { background:var(--naranja); }
+    .theme-lalinea .acento { background:var(--morado); }
+    .theme-comarca .acento { background:var(--azul); }
+
+    .curiosidad {
+      border-radius:8px; padding:1rem 1.2rem;
+      font-size:0.9rem; font-weight:600; margin-top:1rem; line-height:1.65;
+    }
+    .theme-algeciras .curiosidad { background:#e8faf4; color:#0f6b50; border-left:3px solid var(--verde); }
+    .theme-tarifa .curiosidad { background:#fff3e8; color:#7a3300; border-left:3px solid var(--naranja); }
+    .theme-lalinea .curiosidad { background:#f0eaff; color:#451d7a; border-left:3px solid var(--morado); }
+    .theme-comarca .curiosidad { background:#e8f3fc; color:#0d4a7a; border-left:3px solid var(--azul); }
+    .curiosidad strong { display:block; font-size:0.68rem; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.3rem; opacity:0.7; }
+
+    .img2 { display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; margin-top:1.2rem; }
+    .img2 img { width:100%; height:200px; object-fit:cover; border-radius:8px; display:block; }
+
+    /* FRONTERA BOX */
+    .frontera-box {
+      background:linear-gradient(135deg, #3a1270, #7C4DBC); color:white;
+      border-radius:12px; padding:2rem; margin-top:1.5rem;
+      display:grid; grid-template-columns:1fr 1fr; gap:2rem; align-items:center;
+    }
+    .frontera-box h4 { font-family:'Playfair Display', serif; font-size:1.2rem; color:var(--amarillo); margin-bottom:0.7rem; font-weight:700; }
+    .frontera-box p { font-size:0.92rem; line-height:1.75; color:rgba(255,255,255,0.88); font-weight:500; }
+    .frontera-box img { width:100%; border-radius:8px; height:185px; object-fit:cover; display:block; }
+    @media(max-width:580px){ .frontera-box { grid-template-columns:1fr; } }
+
+    /* COMARCA */
+    .comarca-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; }
+    .comarca-card {
+      background:white; border-radius:12px; overflow:hidden;
+      box-shadow:0 3px 18px rgba(0,0,0,0.08); transition:transform 0.25s, box-shadow 0.25s;
+    }
+    .comarca-card:hover { transform:translateY(-5px); box-shadow:0 12px 32px rgba(0,0,0,0.14); }
+    .comarca-card img { width:100%; height:200px; object-fit:cover; display:block; }
+    .comarca-card-body { padding:1.4rem 1.5rem 1.6rem; }
+    .comarca-card-body .tag-comarca {
+      font-size:0.68rem; font-weight:800; letter-spacing:0.12em;
+      text-transform:uppercase; color:var(--azul); margin-bottom:0.5rem; display:block;
+    }
+    .comarca-card-body h3 { font-family:'Playfair Display', serif; font-size:1.35rem; color:var(--azul-oscuro); margin-bottom:0.6rem; font-weight:700; }
+    .comarca-card-body p { font-size:0.9rem; line-height:1.75; color:#555; font-weight:500; }
+
+    /* AUTOR */
+    .autor-header {
+      background:linear-gradient(135deg, #8a1050, #D94F8A);
+      color:white; text-align:center; padding:5rem 1.5rem 4rem;
+    }
+    .autor-header h1 { font-family:'Playfair Display', serif; font-size:2.6rem; margin-bottom:0.6rem; font-weight:900; }
+    .autor-header p { opacity:0.8; font-size:1rem; font-weight:600; letter-spacing:0.02em; }
+    .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:1rem; margin-bottom:2rem; }
+    .stat { background:white; border-radius:10px; padding:1.4rem 1rem; text-align:center; box-shadow:0 2px 14px rgba(0,0,0,0.07); }
+    .stat .num { font-family:'Playfair Display', serif; font-size:2.6rem; color:var(--rosa); display:block; font-weight:700; }
+    .stat .lbl { font-size:0.75rem; color:#999; font-weight:700; margin-top:4px; letter-spacing:0.06em; text-transform:uppercase; }
+    .bloque { background:white; border-radius:12px; padding:1.8rem 2rem; margin-bottom:1.5rem; box-shadow:0 3px 16px rgba(0,0,0,0.07); }
+    .bloque.v { border-left:5px solid var(--verde); }
+    .bloque.n { border-left:5px solid var(--coral); }
+    .bloque.m { border-left:5px solid var(--morado); }
+    .bloque.d { border-left:5px solid var(--amarillo); }
+    .bloque-tit { font-family:'Playfair Display', serif; font-size:1.2rem; color:var(--azul-oscuro); margin-bottom:1rem; font-weight:700; }
+    .bloque p { font-size:0.97rem; line-height:1.82; color:#444; font-weight:500; }
+    .bloque p + p { margin-top:0.7rem; }
+    .paso { display:flex; gap:14px; margin-bottom:16px; align-items:flex-start; }
+    .paso-dot { width:36px; height:36px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:white; font-weight:800; font-size:0.9rem; margin-top:1px; }
+    .paso-dot.a { background:var(--azul); } .paso-dot.b { background:var(--verde); } .paso-dot.c { background:var(--naranja); } .paso-dot.d { background:var(--morado); } .paso-dot.e { background:var(--rosa); }
+    .paso-txt strong { display:block; font-size:0.95rem; font-weight:800; color:var(--azul-oscuro); margin-bottom:3px; }
+    .paso-txt span { font-size:0.88rem; color:#666; line-height:1.65; font-weight:500; }
+    .tags { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+    .tag { border-radius:4px; padding:7px 16px; font-size:0.85rem; font-weight:700; letter-spacing:0.04em; }
+    .tags .tag:nth-child(1) { background:#e8faf4; color:#0f6b50; border:1.5px solid var(--verde); }
+    .tags .tag:nth-child(2) { background:#fdf3e8; color:#7a3300; border:1.5px solid var(--naranja); }
+    .tags .tag:nth-child(3) { background:#f0eaff; color:#451d7a; border:1.5px solid var(--morado); }
+    .tags .tag:nth-child(4) { background:#fefbe8; color:#7a5a00; border:1.5px solid var(--amarillo); }
+    .tags .tag:nth-child(5) { background:#fce8f0; color:#8a1050; border:1.5px solid var(--rosa); }
+    .tags .tag:nth-child(6) { background:#e8f3fc; color:#0d4a7a; border:1.5px solid var(--azul); }
+    .quien-soy {
+      background:linear-gradient(135deg, #8a1050, #D94F8A);
+      border-radius:14px; padding:2.8rem; color:white; text-align:center;
+    }
+    .quien-soy h2 { font-family:'Playfair Display', serif; font-size:1.9rem; margin-bottom:1rem; font-weight:700; }
+    .quien-soy p { font-size:0.98rem; line-height:1.88; opacity:0.92; font-weight:500; }
+    .quien-soy .firma { display:inline-block; margin-top:1.4rem; background:rgba(255,255,255,0.15); border:1.5px solid rgba(255,255,255,0.3); border-radius:4px; padding:9px 26px; font-size:0.9rem; font-weight:800; letter-spacing:0.06em; }
+
+    /* FOOTER */
+    footer { background:var(--azul-oscuro); color:rgba(255,255,255,0.4); text-align:center; padding:1.8rem; font-size:0.85rem; font-weight:600; letter-spacing:0.04em; }
+    footer span { color:var(--amarillo); }
+
+    /* PLACEHOLDER while img loads */
+    .img-placeholder { background:#e8e8e4; width:100%; height:100%; display:flex; align-items:center; justify-content:center; color:#aaa; font-size:0.8rem; }
+
+    @media(max-width:700px){
+      .img2 { grid-template-columns:1fr; }
+      .city-hero-content { padding:1.5rem; }
+      .mon-card img { height:220px; }
+    }
+    @media(max-width:480px){
+      .nav-logo { font-size:1rem; }
+      .nav-links button { padding:0.4rem 0.6rem; font-size:0.78rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('inicio')">Campo de Gibraltar</div>
+  <div class="nav-links">
+    <button onclick="showPage('inicio')" id="btn-inicio" class="active-inicio">Inicio</button>
+    <button onclick="showPage('algeciras')" id="btn-algeciras">Algeciras</button>
+    <button onclick="showPage('tarifa')" id="btn-tarifa">Tarifa</button>
+    <button onclick="showPage('lalinea')" id="btn-lalinea">La Linea</button>
+    <button onclick="showPage('comarca')" id="btn-comarca">La Comarca</button>
+    <button onclick="showPage('autor')" id="btn-autor">Sobre mi</button>
+  </div>
+</nav>
+
+<!-- ===== INICIO ===== -->
+<div id="page-inicio" class="page active theme-inicio">
+  <div class="hero">
+    <div class="hero-bg" id="hero-main-bg"></div>
+    <div class="hero-overlay"></div>
+    <svg class="hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F8F5EE"/>
+    </svg>
+    <div class="hero-content">
+      <div class="hero-badge">LarbiWeb · Proyecto Escolar</div>
+      <h1>Monumentos del<span>Campo de Gibraltar</span></h1>
+      <p>Historia, monumentos y curiosidades de una comarca donde Europa y Africa se miran de frente.</p>
+      <button class="hero-btn" onclick="document.getElementById('sec-quees').scrollIntoView({behavior:'smooth'})">Explorar</button>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-quees">
+    <div class="sec-inner">
+      <div class="sec-label">La comarca</div>
+      <h2 class="sec-title">El Campo de Gibraltar</h2>
+      <div class="sec-line"></div>
+      <div class="info-grid">
+        <div class="info-card"><h3>Localizacion</h3><p>Esta en el extremo sur de Espana, en la provincia de Cadiz. Justo al lado del Estrecho de Gibraltar, donde Europa y Africa estan a solo 14 km de distancia.</p></div>
+        <div class="info-card"><h3>Que es</h3><p>Es una comarca formada por varios municipios: Algeciras, La Linea, Tarifa, San Roque, Los Barrios, Castellar y Jimena de la Frontera.</p></div>
+        <div class="info-card"><h3>Historia</h3><p>Por aqui pasaron romanos, arabes, castellanos y britanicos. Controlar este territorio significaba controlar el paso entre dos mares y dos continentes.</p></div>
+        <div class="info-card"><h3>Hoy en dia</h3><p>El Puerto de Algeciras es uno de los mas importantes de Europa. Justo aqui esta tambien el territorio britanico de Gibraltar, lo que hace la zona muy especial.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-blanco">
+    <div class="sec-inner">
+      <div class="sec-label">Localizacion</div>
+      <h2 class="sec-title">Donde esta</h2>
+      <div class="sec-line"></div>
+      <p style="margin-bottom:1.5rem;font-size:0.98rem;line-height:1.8;font-weight:500;color:#444;">En la punta mas al sur de Espana. Si miras al horizonte desde aqui puedes ver las costas de Marruecos.</p>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d95000!2d-5.45!3d36.15!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2ses!4v1698765432100" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="sec-label" style="margin-top:1rem;">Municipios</div>
+      <h2 class="sec-title">Los pueblos y ciudades</h2>
+      <div class="sec-line"></div>
+      <div class="pills">
+        <span class="pill">Algeciras</span>
+        <span class="pill">La Linea de la Concepcion</span>
+        <span class="pill">Tarifa</span>
+        <span class="pill">San Roque</span>
+        <span class="pill">Los Barrios</span>
+        <span class="pill">Castellar de la Frontera</span>
+        <span class="pill">Jimena de la Frontera</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec cities-sec">
+    <div class="sec-inner">
+      <div class="sec-label">Guia</div>
+      <h2 class="sec-title">Explora la comarca</h2>
+      <div class="sec-line"></div>
+      <p class="sec-intro">He investigado cuatro secciones de la comarca. Haz clic en cualquiera para ver su historia, monumentos y curiosidades.</p>
+      <div class="cities-grid">
+        <button class="city-btn" onclick="showPage('algeciras')">
+          <div class="city-photo">
+            <img id="thumb-algeciras" alt="Puerto de Algeciras" src=""/>
+            <div class="city-photo-caption">Puerto de Algeciras</div>
+          </div>
+          <div class="city-btn-body">
+            <div class="city-tag">Ciudad principal</div>
+            <h3>Algeciras</h3>
+            <p>El gran puerto del sur. Historia arabe y paso hacia Africa.</p>
+          </div>
+        </button>
+        <button class="city-btn" onclick="showPage('tarifa')">
+          <div class="city-photo">
+            <img id="thumb-tarifa" alt="Castillo de Guzman el Bueno" src=""/>
+            <div class="city-photo-caption">Castillo de Guzman · Tarifa</div>
+          </div>
+          <div class="city-btn-body">
+            <div class="city-tag">Punto mas al sur</div>
+            <h3>Tarifa</h3>
+            <p>El extremo sur de Europa. Castillo medieval y ruinas romanas.</p>
+          </div>
+        </button>
+        <button class="city-btn" onclick="showPage('lalinea')">
+          <div class="city-photo">
+            <img id="thumb-lalinea" alt="Penon de Gibraltar" src=""/>
+            <div class="city-photo-caption">Penon de Gibraltar · La Linea</div>
+          </div>
+          <div class="city-btn-body">
+            <div class="city-tag">Frontera con Gibraltar</div>
+            <h3>La Linea</h3>
+            <p>La unica ciudad espanola junto a un territorio britanico.</p>
+          </div>
+        </button>
+        <button class="city-btn" onclick="showPage('comarca')">
+          <div class="city-photo">
+            <img id="thumb-comarca" alt="Castellar de la Frontera" src=""/>
+            <div class="city-photo-caption">Castellar de la Frontera</div>
+          </div>
+          <div class="city-btn-body">
+            <div class="city-tag">Resto de la comarca</div>
+            <h3>La Comarca</h3>
+            <p>San Roque, Los Barrios, Castellar y Jimena de la Frontera.</p>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+  <footer><p>Proyecto de clase · <span>Monumentos del Campo de Gibraltar</span> · 2024</p></footer>
+</div>
+
+<!-- ===== ALGECIRAS ===== -->
+<div id="page-algeciras" class="page theme-algeciras">
+  <div class="city-hero">
+    <div class="city-hero-bg" id="bg-algeciras"></div>
+    <div class="city-hero-overlay" style="background:linear-gradient(to top,rgba(10,80,55,0.92) 0%,rgba(10,80,55,0.2) 60%,transparent 100%)"></div>
+    <div class="city-hero-content">
+      <button class="back-btn" onclick="showPage('inicio')">← Volver al inicio</button>
+      <h1>Algeciras</h1>
+      <div class="sub">La ciudad del Puerto y la Bahia</div>
+      <div class="city-badges">
+        <span class="city-badge">Cadiz, Andalucia</span>
+        <span class="city-badge">120.000 hab.</span>
+        <span class="city-badge">Puerto mas activo del sur</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Datos</div>
+      <h2 class="sec-title">Informacion basica</h2>
+      <div class="sec-line"></div>
+      <div class="basic-grid">
+        <div class="basic-item">
+          <img class="bi-foto" id="alg-bi1" alt="Puerto Algeciras" src=""/>
+          <div class="bi-body"><div class="lbl">Ubicacion</div><div class="val">Sur de Cadiz</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="alg-bi2" alt="Panorama Algeciras" src=""/>
+          <div class="bi-body"><div class="lbl">Poblacion</div><div class="val">120.000 hab.</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="alg-bi3" alt="Estrecho de Gibraltar" src=""/>
+          <div class="bi-body"><div class="lbl">Junto al</div><div class="val">Bahia de Algeciras</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="alg-bi4" alt="Hotel Reina Cristina" src=""/>
+          <div class="bi-body"><div class="lbl">Puerto</div><div class="val">Uno de los mayores de Europa</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-blanco">
+    <div class="sec-inner">
+      <div class="sec-label">Pasado</div>
+      <h2 class="sec-title">Historia</h2>
+      <div class="sec-line"></div>
+      <div class="historia-txt">
+        <p>Los romanos fueron los primeros en vivir aqui y la llamaron <em>Portus Albus</em> ("Puerto Blanco") por las rocas blancas de la bahia.</p>
+        <p>En el ano 711 llegaron los musulmanes y la renombraron <em>Al-Yazirat al-Jadra</em> ("La Isla Verde" en arabe). De ahi viene el nombre actual: Algeciras.</p>
+        <p>En 1344 el rey <strong>Alfonso XI</strong> la conquisto. Y en 1906 se celebro aqui la <strong>Conferencia de Algeciras</strong>, una reunion de los paises europeos mas importantes para hablar del reparto de Marruecos.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Patrimonio</div>
+      <h2 class="sec-title">Monumentos destacados</h2>
+      <div class="sec-line"></div>
+
+      <div class="mon-card">
+        <img id="alg-mon1" alt="Iglesia de Nuestra Senora de la Palma" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 01</div>
+          <div class="acento"></div>
+          <h3>Iglesia de Nuestra Senora de la Palma</h3>
+          <p>La iglesia mas antigua de Algeciras, construida en el siglo XVIII. Esta en el centro, cerca del puerto, y tiene una torre que se ve desde lejos. Dentro guarda muchas obras de arte religioso y es el corazon de la Semana Santa de la ciudad.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>La Virgen de la Palma es la patrona de Algeciras. Muchos barcos pesqueros llevan su nombre.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="alg-mon2" alt="Puerto de Algeciras" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 02</div>
+          <div class="acento"></div>
+          <h3>El Puerto de Algeciras</h3>
+          <p>Uno de los puertos mas importantes de Europa y el mas activo de Espana. Cada ano pasan por aqui millones de personas que viajan a Marruecos en ferry, y es una de las principales rutas comerciales del mundo.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>Pasan mas de 5 millones de pasajeros al ano. Como si toda Madrid cruzara por aqui.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="alg-mon3" alt="Hotel Reina Cristina" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 03</div>
+          <div class="acento"></div>
+          <h3>Hotel Reina Cristina</h3>
+          <p>Construido en 1901, tiene estilo colonial ingles y esta rodeado de un jardin enorme con palmeras. Durante la Conferencia de Algeciras de 1906 se alojaron aqui varios diplomaticos europeos. Durante la Segunda Guerra Mundial era un punto de encuentro de espias de los dos bandos.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>Se cree que Ian Fleming, el creador de James Bond, se inspiro en este hotel para sus novelas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Proyecto de clase · <span>Monumentos del Campo de Gibraltar</span> · 2024</p></footer>
+</div>
+
+<!-- ===== TARIFA ===== -->
+<div id="page-tarifa" class="page theme-tarifa">
+  <div class="city-hero">
+    <div class="city-hero-bg" id="bg-tarifa"></div>
+    <div class="city-hero-overlay" style="background:linear-gradient(to top,rgba(140,65,0,0.92) 0%,rgba(140,65,0,0.2) 60%,transparent 100%)"></div>
+    <div class="city-hero-content">
+      <button class="back-btn" onclick="showPage('inicio')">← Volver al inicio</button>
+      <h1>Tarifa</h1>
+      <div class="sub">El punto mas al sur de Europa</div>
+      <div class="city-badges">
+        <span class="city-badge">Sur de Cadiz</span>
+        <span class="city-badge">18.000 hab.</span>
+        <span class="city-badge">A 14 km de Africa</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Datos</div>
+      <h2 class="sec-title">Informacion basica</h2>
+      <div class="sec-line"></div>
+      <div class="basic-grid">
+        <div class="basic-item">
+          <img class="bi-foto" id="tar-bi1" alt="Castillo Tarifa" src=""/>
+          <div class="bi-body"><div class="lbl">Ubicacion</div><div class="val">Sur de Cadiz</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="tar-bi2" alt="Baelo Claudia" src=""/>
+          <div class="bi-body"><div class="lbl">Poblacion</div><div class="val">18.000 hab.</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="tar-bi3" alt="Estrecho" src=""/>
+          <div class="bi-body"><div class="lbl">Famosa por</div><div class="val">El viento y el surf</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="tar-bi4" alt="Baelo Claudia foro" src=""/>
+          <div class="bi-body"><div class="lbl">A Africa</div><div class="val">Solo 14 km</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-blanco">
+    <div class="sec-inner">
+      <div class="sec-label">Pasado</div>
+      <h2 class="sec-title">Historia</h2>
+      <div class="sec-line"></div>
+      <div class="historia-txt">
+        <p>Es la ciudad mas al sur de Europa continental. Los primeros en vivir aqui fueron los fenicios, hace mas de 2.500 anos. Luego llegaron los romanos y construyeron cerca la ciudad de <strong>Baelo Claudia</strong>.</p>
+        <p>En el ano 711 un general musulman llamado <strong>Tariq ibn Ziyad</strong> cruzo desde aqui hacia la Peninsula. De el viene el nombre de Tarifa, y tambien el de Gibraltar (<em>Yabal Tariq</em> = "montana de Tariq" en arabe).</p>
+        <p>En 1292 el noble <strong>Guzman el Bueno</strong> defendio el castillo de Tarifa. Los enemigos tenian secuestrado a su hijo y le dijeron que lo matarian si no entregaba la ciudad. Guzman tiro su propia daga desde la muralla y no rindio el castillo.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Patrimonio</div>
+      <h2 class="sec-title">Monumentos destacados</h2>
+      <div class="sec-line"></div>
+
+      <div class="mon-card">
+        <img id="tar-mon1" alt="Castillo de Guzman el Bueno" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 01</div>
+          <div class="acento"></div>
+          <h3>Castillo de Guzman el Bueno</h3>
+          <p>Construido en el siglo IX por los musulmanes. Es uno de los castillos medievales mejor conservados de Espana. Desde su torre puedes ver el Estrecho, Marruecos y, si hay buen dia, las montanas de Africa.</p>
+          <div class="img2">
+            <img id="tar-mon1b" alt="Castillo interior" src=""/>
+            <img id="tar-mon1c" alt="Castillo exterior" src=""/>
+          </div>
+          <div class="curiosidad"><strong>Dato curioso</strong>Desde la torre puedes ver dos continentes a la vez: Europa y Africa. Hay muy pocos sitios en el mundo donde esto es posible.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="tar-mon2" alt="Baelo Claudia teatro" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 02</div>
+          <div class="acento"></div>
+          <h3>Conjunto Arqueologico de Baelo Claudia</h3>
+          <p>Una ciudad romana de mas de 2.000 anos en la playa de Bolonia. Puedes ver las calles empedradas, el foro, el teatro, los templos y las fabricas donde hacian el <strong>garum</strong>, una salsa de pescado famosisima en todo el Imperio Romano. La ciudad fue abandonada tras un terremoto.</p>
+          <div class="img2">
+            <img id="tar-mon2b" alt="Baelo Claudia foro" src=""/>
+            <img id="tar-mon2c" alt="Baelo Claudia vista" src=""/>
+          </div>
+          <div class="curiosidad"><strong>Dato curioso</strong>El garum se hacia fermentando tripas de atun. Era tan caro que se exportaba hasta Roma. Basicamente era el ketchup de los romanos.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Proyecto de clase · <span>Monumentos del Campo de Gibraltar</span> · 2024</p></footer>
+</div>
+
+<!-- ===== LA LINEA ===== -->
+<div id="page-lalinea" class="page theme-lalinea">
+  <div class="city-hero">
+    <div class="city-hero-bg" id="bg-lalinea"></div>
+    <div class="city-hero-overlay" style="background:linear-gradient(to top,rgba(60,20,110,0.92) 0%,rgba(60,20,110,0.2) 60%,transparent 100%)"></div>
+    <div class="city-hero-content">
+      <button class="back-btn" onclick="showPage('inicio')">← Volver al inicio</button>
+      <h1>La Linea de la Concepcion</h1>
+      <div class="sub">La unica ciudad espanola en frontera con un territorio britanico</div>
+      <div class="city-badges">
+        <span class="city-badge">Cadiz, Andalucia</span>
+        <span class="city-badge">65.000 hab.</span>
+        <span class="city-badge">Frontera con Gibraltar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Datos</div>
+      <h2 class="sec-title">Informacion basica</h2>
+      <div class="sec-line"></div>
+      <div class="basic-grid">
+        <div class="basic-item">
+          <img class="bi-foto" id="ll-bi1" alt="Penon de Gibraltar" src=""/>
+          <div class="bi-body"><div class="lbl">Ubicacion</div><div class="val">Sur de Cadiz</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="ll-bi2" alt="Vista desde La Linea" src=""/>
+          <div class="bi-body"><div class="lbl">Poblacion</div><div class="val">65.000 hab.</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="ll-bi3" alt="Frontera La Linea Gibraltar" src=""/>
+          <div class="bi-body"><div class="lbl">Vecino</div><div class="val">Gibraltar (Reino Unido)</div></div>
+        </div>
+        <div class="basic-item">
+          <img class="bi-foto" id="ll-bi4" alt="Penon Gibraltar" src=""/>
+          <div class="bi-body"><div class="lbl">Vistas al</div><div class="val">Penon de Gibraltar</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-blanco">
+    <div class="sec-inner">
+      <div class="sec-label">Pasado</div>
+      <h2 class="sec-title">Historia</h2>
+      <div class="sec-line"></div>
+      <div class="historia-txt">
+        <p>Su historia esta ligada a Gibraltar. En 1704, durante la Guerra de Sucesion espanola, los britanicos tomaron el Penon y no lo han devuelto hasta hoy.</p>
+        <p>La ciudad se llama "La Linea" porque fue construida justo en la linea fronteriza entre Espana y el territorio britanico.</p>
+        <p>En 1969 Franco cerro la frontera con Gibraltar. Fue muy duro para la ciudad porque mucha gente trabajaba al otro lado. Estuvo cerrada <strong>13 anos</strong>, hasta 1982. Muchas familias quedaron separadas todo ese tiempo.</p>
+      </div>
+      <div class="frontera-box">
+        <div>
+          <h4>Gibraltar, el vecino de enfrente</h4>
+          <p>Es un Territorio Britanico de solo 6,8 km2. Tienen su propio gobierno, su propia moneda y conducen por la izquierda. Es como estar en Reino Unido pero en el sur de Espana.</p>
+        </div>
+        <img id="ll-gibraltar" alt="Penon de Gibraltar" src=""/>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Patrimonio</div>
+      <h2 class="sec-title">Monumentos destacados</h2>
+      <div class="sec-line"></div>
+
+      <div class="mon-card">
+        <img id="ll-mon1" alt="Penon desde La Linea" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 01</div>
+          <div class="acento"></div>
+          <h3>Paseo Maritimo y vistas al Penon</h3>
+          <p>Desde el Paseo Maritimo de La Linea tienes una vista directa del Penon de Gibraltar, una roca de 426 metros que domina todo el horizonte. Verlo al atardecer con el mar en calma es una pasada.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>En lo alto del Penon viven los unicos monos salvajes de Europa. Hay una leyenda que dice que si desaparecen, Gibraltar dejara de ser britanico.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="ll-mon2" alt="Iglesia de la Inmaculada Concepcion La Linea" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 02</div>
+          <div class="acento"></div>
+          <h3>La Iglesia de la Inmaculada Concepcion</h3>
+          <p>El edificio mas emblematico de La Linea. Construida a finales del siglo XIX en estilo neogotico, con una torre que se ve desde casi cualquier punto de la ciudad. Es donde se celebran las fiestas patronales.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>La ciudad se llama "de la Concepcion" precisamente por esta iglesia. El nombre completo describe el sitio y la iglesia al mismo tiempo.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="ll-mon3" alt="La Verja frontera Gibraltar" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Monumento 03</div>
+          <div class="acento"></div>
+          <h3>La Verja: la Frontera con Gibraltar</h3>
+          <p>El paso fronterizo entre Espana y Gibraltar. En pocos metros pasas de Espana al Reino Unido, cambias de moneda, de idioma y hasta de lado de la carretera. Lo mas raro es que para entrar a Gibraltar hay que cruzar la pista del aeropuerto. Cuando aterriza un avion, cierran las barreras y todo para.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>Miles de espanoles de La Linea y Algeciras cruzan la frontera cada dia para trabajar en Gibraltar. Se llaman "trabajadores transfronterizos".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Proyecto de clase · <span>Monumentos del Campo de Gibraltar</span> · 2024</p></footer>
+</div>
+
+<!-- ===== LA COMARCA ===== -->
+<div id="page-comarca" class="page theme-comarca">
+  <div class="city-hero">
+    <div class="city-hero-bg" id="bg-comarca"></div>
+    <div class="city-hero-overlay" style="background:linear-gradient(to top,rgba(8,37,60,0.92) 0%,rgba(8,37,60,0.25) 60%,transparent 100%)"></div>
+    <div class="city-hero-content">
+      <button class="back-btn" onclick="showPage('inicio')">← Volver al inicio</button>
+      <h1>La Comarca</h1>
+      <div class="sub">San Roque, Los Barrios, Castellar y Jimena de la Frontera</div>
+      <div class="city-badges">
+        <span class="city-badge">4 municipios</span>
+        <span class="city-badge">Parque Natural del Estrecho</span>
+        <span class="city-badge">Frontera interior</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-gris">
+    <div class="sec-inner">
+      <div class="sec-label">Municipios</div>
+      <h2 class="sec-title">El resto del Campo de Gibraltar</h2>
+      <div class="sec-line"></div>
+      <p style="font-size:0.97rem;line-height:1.85;color:#444;font-weight:500;margin-bottom:2.2rem;">Ademas de Algeciras, Tarifa y La Linea, la comarca tiene otros cuatro municipios con mucha historia, naturaleza y patrimonio. Cada uno tiene su propia personalidad.</p>
+
+      <div class="comarca-grid">
+
+        <div class="comarca-card">
+          <img id="com-sanroque" alt="San Roque vista" src=""/>
+          <div class="comarca-card-body">
+            <span class="tag-comarca">San Roque</span>
+            <h3>San Roque</h3>
+            <p>Fundada en 1704 por los espanoles expulsados de Gibraltar cuando los britanicos tomaron el Penon. Guarda las llaves de la antigua ciudad de Gibraltar y se autoproclamo "la ciudad en la que reside Gibraltar". Tiene un casco historico muy bien conservado.</p>
+          </div>
+        </div>
+
+        <div class="comarca-card">
+          <img id="com-losbarrios" alt="Los Barrios industria" src=""/>
+          <div class="comarca-card-body">
+            <span class="tag-comarca">Los Barrios</span>
+            <h3>Los Barrios</h3>
+            <p>Un municipio joven con una gran actividad industrial. Alberga el gran complejo petroquimico de la Bahia de Algeciras, que junto al puerto hace de la zona una de las areas industriales mas importantes de Espana. Tiene parques naturales y sierras cerca.</p>
+          </div>
+        </div>
+
+        <div class="comarca-card">
+          <img id="com-castellar" alt="Castellar de la Frontera pueblo medieval" src=""/>
+          <div class="comarca-card-body">
+            <span class="tag-comarca">Castellar de la Frontera</span>
+            <h3>Castellar de la Frontera</h3>
+            <p>Uno de los pueblos mas singulares de Espana. Tiene un pueblo medieval completamente rodeado por las murallas de un castillo del siglo XIII. El casco antiguo esta dentro del castillo y los vecinos vivian ahi hasta hace relativamente poco. Hoy es practicamente un museo vivo.</p>
+          </div>
+        </div>
+
+        <div class="comarca-card">
+          <img id="com-jimena" alt="Jimena de la Frontera castillo" src=""/>
+          <div class="comarca-card-body">
+            <span class="tag-comarca">Jimena de la Frontera</span>
+            <h3>Jimena de la Frontera</h3>
+            <p>Un pueblo blanco de la Sierra con un impresionante castillo arabe en lo alto. Rodeado del Parque Natural Los Alcornocales, tiene una naturaleza espectacular. Por su historia en la frontera entre reinos cristianos y musulmanes, formaba parte de la "Banda Morisca" medieval.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="sec bg-blanco">
+    <div class="sec-inner">
+      <div class="sec-label">Naturaleza</div>
+      <h2 class="sec-title">El Parque Natural del Estrecho</h2>
+      <div class="sec-line"></div>
+      <div class="mon-card">
+        <img id="com-parque" alt="Parque Natural del Estrecho" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Espacio natural</div>
+          <div class="acento"></div>
+          <h3>Parque Natural del Estrecho</h3>
+          <p>Es una franja de costa que va desde Tarifa hasta la Punta Carnero, en Algeciras. Esta protegida por su gran valor ecologico. Aqui pasan miles de aves migratorias que cruzan entre Africa y Europa, y se pueden ver cetaceos en el mar.</p>
+          <p>Es uno de los pocos lugares del mundo donde se puede observar al mismo tiempo fauna de dos continentes. Los voluntarios llevan decadas estudiando la migracion de las aves desde el punto mas al sur.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>Cada otono, millones de pajaros cruzan el Estrecho desde Europa hacia Africa para pasar el invierno. Es una de las migraciones de aves mas grandes del mundo.</div>
+        </div>
+      </div>
+
+      <div class="mon-card">
+        <img id="com-bolonia" alt="Duna de Bolonia Tarifa" src=""/>
+        <div class="mon-card-body">
+          <div class="mon-num">Paisaje</div>
+          <div class="acento"></div>
+          <h3>La Duna de Bolonia</h3>
+          <p>Junto a las ruinas de Baelo Claudia hay una duna de arena de mas de 30 metros de alto y 200 metros de largo. Es una formacion natural unica en Europa. El viento del Estrecho la mantiene viva y en constante movimiento.</p>
+          <div class="curiosidad"><strong>Dato curioso</strong>La duna avanza varios metros al ano comiendo los pinos que tiene delante. Es literalmente una montana de arena en movimiento.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Proyecto de clase · <span>Monumentos del Campo de Gibraltar</span> · 2024</p></footer>
+</div>
+
+<!-- ===== AUTOR ===== -->
+<div id="page-autor" class="page theme-autor">
+  <div class="autor-header">
+    <h1>Como hice esta pagina web</h1>
+    <p>El proceso, cuanto tarde y lo que aprendi</p>
+  </div>
+  <div class="sec">
+    <div class="sec-inner">
+      <div class="stats">
+        <div class="stat"><span class="num">1</span><span class="lbl">Semanas de trabajo</span></div>
+        <div class="stat"><span class="num">7.5</span><span class="lbl">Dificultad</span></div>
+        <div class="stat"><span class="num">900+</span><span class="lbl">Lineas de codigo</span></div>
+        <div class="stat"><span class="num">+8</span><span class="lbl">Monumentos</span></div>
+      </div>
+
+      <div class="bloque v">
+        <div class="bloque-tit">Como lo fui haciendo</div>
+        <div style="margin-top:4px;">
+          <div class="paso"><div class="paso-dot a">1</div><div class="paso-txt"><strong>Dia 1: Pensar como hacerlo</strong><span>Pense en como iba a hacer el trabajo y que codigos iba a utilizar.</span></div></div>
+          <div class="paso"><div class="paso-dot b">2</div><div class="paso-txt"><strong>Dia 2: Aprender lo necesario</strong><span>Vi algunos tutoriales sobre mejorar tus habilidades en HTML y CSS.</span></div></div>
+          <div class="paso"><div class="paso-dot c">3</div><div class="paso-txt"><strong>Dia 3: Escribir los textos</strong><span>Escribi la informacion de cada pagina intentando que no fuera muy aburrida. Las curiosidades, los datos, etc.</span></div></div>
+          <div class="paso"><div class="paso-dot d">4</div><div class="paso-txt"><strong>Dias 4-9: Hacer el diseno y codear</strong><span>Estuve viendo tutoriales sobre los codigos que iba a utilizar y viendo como quedaba. Tuve que cambiar bastantes cosas.</span></div></div>
+          <div class="paso"><div class="paso-dot e">5</div><div class="paso-txt"><strong>Dias 9-10: Repasar y entregar</strong><span>Repase todo el codigo para asegurarme de que funcionaba bien y entregue el proyecto.</span></div></div>
+        </div>
+      </div>
+
+      <div class="bloque n">
+        <div class="bloque-tit">Lo mas dificil</div>
+        <p>Ver tutoriales que me costaban entender mientras escribia codigo.</p>
+        <p>Tambien me costo que el diseno quedara bien en movil y en ordenador al mismo tiempo.</p>
+      </div>
+
+      <div class="bloque m">
+        <div class="bloque-tit">Lo que aprendi</div>
+        <p>Aprendi varias cosas: que los romanos tenian una ciudad entera en la playa de Bolonia, que en un Hotel de Algeciras habia espias durante la Segunda Guerra Mundial, o que para entrar a Gibraltar hay que cruzar una pista de aeropuerto.</p>
+        <p>Y tambien aprendi a hacer una pagina web desde cero.</p>
+      </div>
+
+      <div class="bloque d">
+        <div class="bloque-tit">Herramientas que use</div>
+        <div class="tags">
+          <span class="tag">Wikipedia</span>
+          <span class="tag">Reddit</span>
+          <span class="tag">Google Maps</span>
+          <span class="tag">Navegador Web</span>
+          <span class="tag">HTML, CSS y algo de JS</span>
+          <span class="tag">Sublime Text</span>
+        </div>
+      </div>
+
+      <div class="quien-soy">
+        <h2>Y yo quien soy</h2>
+        <p>Hola soy <strong>Larbi</strong>. La verdad me ha costado mucho codificar toda esta web yo mismo sin ninguna IA. Han sido varios dias, pero creo que ha valido la pena. He estado viendo tutoriales sobre CSS y algo de JS ya que ya sabia casi todo sobre HTML. Espero que te haya gustado esta pagina web creada y potenciada por un chaval de 13 anos y por su curiosidad sobre todo lo que tiene que ver con la tecnologia.</p>
+        <div class="firma">Hecho por: Mohamed Larbi</div>
+      </div>
+    </div>
+  </div>
+  <footer><p>Hecho por · <span>Mohamed Larbi El Wakili, Ayad</span> · 2024</p></footer>
+</div>
+
+<script>
+  /* ——— TODAS LAS IMÁGENES ——— */
+  const IMGS = {
+    /* Hero principal */
+    'hero-main-bg': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Estrecho_de_Gibraltar.jpg/1280px-Estrecho_de_Gibraltar.jpg',
+
+    /* Hero ciudades */
+    'bg-algeciras': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Algeciras_harbour.jpg/1280px-Algeciras_harbour.jpg',
+    'bg-tarifa':    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/1280px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+    'bg-lalinea':   'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/1280px-Rock_of_Gibraltar_Northwest.jpg',
+    'bg-comarca':   'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Castellar_de_la_Frontera%2C_Cadiz.jpg/1280px-Castellar_de_la_Frontera%2C_Cadiz.jpg',
+
+    /* Thumbnails inicio */
+    'thumb-algeciras': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Algeciras_harbour.jpg/800px-Algeciras_harbour.jpg',
+    'thumb-tarifa':    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/800px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+    'thumb-lalinea':   'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/800px-Rock_of_Gibraltar_Northwest.jpg',
+    'thumb-comarca':   'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Castellar_de_la_Frontera%2C_Cadiz.jpg/800px-Castellar_de_la_Frontera%2C_Cadiz.jpg',
+
+    /* Algeciras info basica */
+    'alg-bi1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Algeciras_harbour.jpg/400px-Algeciras_harbour.jpg',
+    'alg-bi2': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Algeciras_Panorama.jpg/400px-Algeciras_Panorama.jpg',
+    'alg-bi3': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Estrecho_de_Gibraltar.jpg/400px-Estrecho_de_Gibraltar.jpg',
+    'alg-bi4': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Algeciras_-_Hotel_Reina_Cristina_02.jpg/400px-Algeciras_-_Hotel_Reina_Cristina_02.jpg',
+
+    /* Algeciras monumentos */
+    'alg-mon1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Algeciras_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Palma_01.jpg/1280px-Algeciras_-_Iglesia_de_Nuestra_Se%C3%B1ora_de_la_Palma_01.jpg',
+    'alg-mon2': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Algeciras_harbour.jpg/1280px-Algeciras_harbour.jpg',
+    'alg-mon3': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Algeciras_-_Hotel_Reina_Cristina_02.jpg/1280px-Algeciras_-_Hotel_Reina_Cristina_02.jpg',
+
+    /* Tarifa info basica */
+    'tar-bi1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/400px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+    'tar-bi2': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Baelo_Claudia_theatre.jpg/400px-Baelo_Claudia_theatre.jpg',
+    'tar-bi3': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Estrecho_de_Gibraltar.jpg/400px-Estrecho_de_Gibraltar.jpg',
+    'tar-bi4': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Baelo_Claudia_forum.jpg/400px-Baelo_Claudia_forum.jpg',
+
+    /* Tarifa monumentos */
+    'tar-mon1':  'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/1280px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+    'tar-mon1b': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Tarifa_-_Castillo_de_Guzm%C3%A1n_el_Bueno_1.jpg/800px-Tarifa_-_Castillo_de_Guzm%C3%A1n_el_Bueno_1.jpg',
+    'tar-mon1c': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/800px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+    'tar-mon2':  'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Baelo_Claudia_theatre.jpg/1280px-Baelo_Claudia_theatre.jpg',
+    'tar-mon2b': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Baelo_Claudia_forum.jpg/800px-Baelo_Claudia_forum.jpg',
+    'tar-mon2c': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Baelo_Claudia_-_Bolonia.jpg/800px-Baelo_Claudia_-_Bolonia.jpg',
+
+    /* La Linea info basica */
+    'll-bi1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/400px-Rock_of_Gibraltar_Northwest.jpg',
+    'll-bi2': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Rock_of_Gibraltar_from_La_Linea.jpg/400px-Rock_of_Gibraltar_from_La_Linea.jpg',
+    'll-bi3': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg/400px-La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg',
+    'll-bi4': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/400px-Rock_of_Gibraltar_Northwest.jpg',
+
+    /* La Linea monumentos */
+    'll-gibraltar': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/800px-Rock_of_Gibraltar_Northwest.jpg',
+    'll-mon1': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Rock_of_Gibraltar_from_La_Linea.jpg/1280px-Rock_of_Gibraltar_from_La_Linea.jpg',
+    'll-mon2': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg/1280px-La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg',
+    'll-mon3': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg/1280px-La_Linea_de_la_Concepcion_-_Gibraltar_Border.jpg',
+
+    /* Comarca */
+    'com-sanroque':  'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/San_Roque_-_Panorama_desde_el_castillo_de_Castellar.jpg/1280px-San_Roque_-_Panorama_desde_el_castillo_de_Castellar.jpg',
+    'com-losbarrios': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Los_Barrios%2C_C%C3%A1diz.jpg/1280px-Los_Barrios%2C_C%C3%A1diz.jpg',
+    'com-castellar': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Castellar_de_la_Frontera%2C_Cadiz.jpg/1280px-Castellar_de_la_Frontera%2C_Cadiz.jpg',
+    'com-jimena':    'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Jimena_de_la_Frontera_desde_el_castillo.jpg/1280px-Jimena_de_la_Frontera_desde_el_castillo.jpg',
+    'com-parque':    'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Estrecho_de_Gibraltar.jpg/1280px-Estrecho_de_Gibraltar.jpg',
+    'com-bolonia':   'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Baelo_Claudia_-_Bolonia.jpg/1280px-Baelo_Claudia_-_Bolonia.jpg',
+  };
+
+  /* Fallbacks si la URL de Wikimedia falla */
+  const FALLBACKS = {
+    'com-sanroque':  'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/800px-Rock_of_Gibraltar_Northwest.jpg',
+    'com-losbarrios': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Estrecho_de_Gibraltar.jpg/800px-Estrecho_de_Gibraltar.jpg',
+    'bg-comarca':    'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/1280px-Rock_of_Gibraltar_Northwest.jpg',
+    'thumb-comarca': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Rock_of_Gibraltar_Northwest.jpg/800px-Rock_of_Gibraltar_Northwest.jpg',
+    'com-jimena':    'https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg/800px-Tarifa_%28ES%29%2C_Castillo_de_Guzm%C3%A1n_el_Bueno_--_2022_--_3476.jpg',
+  };
+
+  function loadImg(id, url) {
+    var el = document.getElementById(id);
+    if (!el) return;
+
+    var isBg = el.classList.contains('hero-bg') || el.classList.contains('city-hero-bg');
+
+    var img = new Image();
+    img.referrerPolicy = 'no-referrer';
+    img.crossOrigin = 'anonymous';
+
+    img.onload = function() {
+      if (isBg) {
+        el.style.backgroundImage = "url('" + url + "')";
+        el.classList.add('loaded');
+      } else {
+        el.src = url;
+        el.referrerPolicy = 'no-referrer';
+      }
+    };
+    img.onerror = function() {
+      var fb = FALLBACKS[id];
+      if (fb && fb !== url) {
+        loadImg(id, fb);
+      } else if (!isBg) {
+        /* Mostrar color de fondo si falla */
+        el.style.background = '#d0d8e0';
+        el.style.minHeight = el.classList.contains('bi-foto') ? '120px' : '200px';
+      }
+    };
+    img.src = url;
+  }
+
+  /* Cargar todas las imágenes al inicio */
+  Object.keys(IMGS).forEach(function(id) { loadImg(id, IMGS[id]); });
+
+  /* Navegación */
+  var pageColors = {
+    inicio: 'active-inicio', algeciras: 'active-algeciras',
+    tarifa: 'active-tarifa', lalinea: 'active-lalinea',
+    comarca: 'active-comarca', autor: 'active-autor'
+  };
+
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelectorAll('.nav-links button').forEach(function(b) {
+      Object.values(pageColors).forEach(function(c) { b.classList.remove(c); });
+    });
+    var pg = document.getElementById('page-' + id);
+    if (pg) pg.classList.add('active');
+    var btn = document.getElementById('btn-' + id);
+    if (btn && pageColors[id]) btn.classList.add(pageColors[id]);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
